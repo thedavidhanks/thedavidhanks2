@@ -25,16 +25,16 @@ Two reasons specific to this repo:
 
 ## One-time setup
 
-**JDK 21 or newer** is required — the Firestore emulator is a Java process, and
-current `firebase-tools` refuses to start on anything older. Debian bookworm
-ships JDK 17 in its main repos, which is *not* sufficient.
+**JDK 25 or newer** is required — the Firestore emulator is a Java process, and
+`firebase-tools` 16 refuses to start the emulators on anything older. Debian
+bookworm ships JDK 17 in its main repos, which is *not* sufficient.
 
 ```bash
-java -version   # must report 21 or higher
+java -version   # must report 25 or higher
 ```
 
-If it does not, install a JDK 21+ runtime by whatever means suits your machine
-(`apt install openjdk-21-jre-headless` where available, Homebrew, SDKMAN, or an
+If it does not, install a JDK 25+ runtime by whatever means suits your machine
+(`apt install openjdk-25-jre-headless` where available, Homebrew, SDKMAN, or an
 [Adoptium Temurin](https://adoptium.net/) tarball). `firebase-tools` itself is
 already a devDependency, so `npm install` is all else that is needed.
 
