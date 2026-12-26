@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 - `npm run dev` — start Vite dev server (talks to the real Firebase project).
-- `npm run dev:emulator` — same, but with `VITE_FIREBASE_EMULATOR=true` so auth and Firestore hit the local emulators instead. Pair with `npm run emulators` in another terminal. Requires **JDK 21+** (Debian bookworm's default JDK 17 is too old for current `firebase-tools`). See `docs/local-firebase-emulator.md`.
+- `npm run dev:emulator` — same, but with `VITE_FIREBASE_EMULATOR=true` so auth and Firestore hit the local emulators instead. Pair with `npm run emulators` in another terminal. Requires **JDK 25+** (`firebase-tools` 16 dropped older Java; Debian bookworm's default JDK 17 is far too old). See `docs/local-firebase-emulator.md`.
 - `npm run emulators` — Firebase Emulator Suite (firestore :8080, auth :9099, UI :4000).
 - `npm run check:rules` — asserts `firestore.rules` allows/denies what the app needs, against a running emulator. Like `check:routes`, deliberately **not** part of `verify` (it depends on a running emulator). The emulator reads the rules file only at startup, so restart it after editing rules.
 - `npm run build` — production build (output to `dist/`). Runs `scripts/build-seo.ts` first, which writes the gitignored `public/sitemap.xml` and `public/robots.txt`. Only a build with `AWS_BRANCH=master` (set automatically by Amplify) is indexable; every other build, local ones included, gets `noindex` and `Disallow: /`. Use `AWS_BRANCH=master npm run build` to check the production variant. See `docs/seo.md`.
